@@ -1,0 +1,25 @@
+# GPS Wayfinder Development Log
+
+## Entry 001 — Project Initialization
+
+### Objective
+
+Establish the foundation of the navigation software before integrating physical hardware.
+
+### Work in Progress
+
+- Defined the initial system architecture.
+- Established project requirements.
+- Began designing C structures for geographical coordinates and navigation data.
+
+### Design Decisions
+
+The navigation software will initially run on a desktop computer to allow mathematical calculations to be tested independently of hardware.
+
+Double-precision floating-point variables will be used initially to preserve numerical precision when working with GPS coordinates.
+
+### Next Steps
+
+- Complete navigation data structures.
+- Implement distance calculations.
+- Develop initial test cases.
