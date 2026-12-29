@@ -7,8 +7,8 @@
 
 struct Location {
     // Your members
-   double latitude; 
-   double longitude; 
+   double latitude; //y
+   double longitude; //x
 };
 
 struct Navigation {
@@ -23,11 +23,14 @@ struct Navigation {
 
 void getLocation(struct Location *location);
 double degreesToRadians(double degrees);
+double RadiansTodegrees(double radians);
 double calculateDistance(struct Location *start, struct Location *end );
+double calculateBearing(struct Location *start, struct Location *end);
+double calculateArrowAngle(double bearing, double heading);
+double getHeading(void);
 
 int main(void){
-struct Navigation nav = {0};
-    // Declare a Navigation structure
+    struct Navigation nav = {0};
     
     printf("Enter current location:\n");
     getLocation(&nav.current_location);
@@ -35,13 +38,29 @@ struct Navigation nav = {0};
     printf("Enter destination:\n");
     getLocation(&nav.destination);
 
+    // Calculate distance
     nav.distance = calculateDistance(&nav.current_location, &nav.destination);
 
-    printf("Distance: %.2f meters\n", nav.distance);
+    // Calculate bearing
+    nav.bearing = calculateBearing(&nav.current_location, &nav.destination);
+    
+    nav.heading = getHeading();
 
+    nav.arrow_angle = calculateArrowAngle(nav.bearing, nav.heading);
+
+    // Display results
+    printf("\n===== GPS WAYFINDER =====\n");
+
+    printf("Current location: %.6f, %.6f\n", nav.current_location.latitude, nav.current_location.longitude);
+
+    printf("Destination: %.6f, %.6f\n", nav.destination.latitude, nav.destination.longitude);
+
+    printf("Distance: %.2f meters\n", nav.distance);
+    printf("Bearing: %.2f degrees\n", nav.bearing);
     
-    
-    
+    printf("Heading: %.2f degrees\n", nav.heading);
+    printf("Arrow angle: %.2f degrees\n", nav.arrow_angle);
+
     return 0;
 }
 
@@ -67,6 +86,9 @@ void getLocation(struct Location *location){
 double degreesToRadians(double degrees){
 return (degrees * PI) / 180;
 }
+double RadiansTodegrees(double radians){
+return (radians * 180) / PI;
+}
 
 
 //Calculates the distance between two locations.
@@ -91,4 +113,45 @@ double calculateDistance(struct Location *start, struct Location *end){
 
     //distance 
     return EARTH_RADIUS * c;
+}
+
+double calculateBearing(struct Location *start, struct Location *end){
+    double long1 = degreesToRadians(start->longitude);
+    double lat1 = degreesToRadians(start->latitude);
+    double long2 = degreesToRadians(end->longitude);
+    double lat2 = degreesToRadians(end->latitude);
+    double deltaLong = long2 - long1;
+
+    //calculate y 
+    double y = sin(deltaLong)*cos(lat2);
+    //calculate X
+    double x = cos(lat1)*sin(lat2) - sin(lat1)*cos(lat2)*cos(deltaLong);
+    double bearing = atan2(y,x);
+    bearing = RadiansTodegrees(bearing);
+
+    if (bearing < 0){
+    bearing += 360.0;
+    }
+
+    return bearing; 
+}
+
+double calculateArrowAngle(double bearing, double heading){
+double ArrowAngle = bearing - heading; 
+  
+if (ArrowAngle < 0){
+    ArrowAngle += 360.0;
+    }
+
+return ArrowAngle;
+}
+
+double getHeading(void){
+    char input [100];
+    printf("enter you heading\n");
+    if (fgets(input,sizeof(input), stdin) == NULL){
+    return NAN;
+    }
+    double Heading = strtod(input,NULL);
+return Heading;
 }
