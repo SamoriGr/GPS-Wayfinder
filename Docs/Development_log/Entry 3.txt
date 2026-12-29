@@ -1,0 +1,47 @@
+Day 3 — December 28, 2026
+
+Heading and Relative Arrow Navigation
+
+Objective: Complete the core navigation logic by determining the direction the device should point relative to its current orientation.
+
+Completed
+
+Implemented a heading input function to simulate future magnetometer readings.
+
+Developed a relative arrow angle calculation using the destination bearing and current device heading.
+
+Normalized relative arrow angles to a range of 0–360 degrees for normalized bearing and heading inputs.
+
+Integrated heading, bearing, distance, and arrow angle into the navigation structure.
+
+Completed the initial terminal-based navigation prototype.
+
+Tested the integrated navigation calculations using manually entered values.
+
+Technical Concepts
+
+Relative angular calculations
+
+Simulated sensor input
+
+Function integration
+
+Structure-based data management
+
+User input handling using fgets() and strtod()
+
+Software prototyping before hardware integration
+
+Results
+
+Successfully developed a terminal-based GPS navigation prototype capable of calculating:
+
+Distance to a selected destination
+
+Geographic bearing to the destination
+
+Current simulated device heading
+
+Relative navigation arrow angle
+
+The core navigation algorithms are now implemented in C and ready for further validation and graphical simulation.
