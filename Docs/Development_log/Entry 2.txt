@@ -1,0 +1,45 @@
+Day 2 — December 27, 2026
+
+Distance and Bearing Calculations
+
+Objective: Implement the mathematical foundation required to determine the distance and direction between two geographical coordinates.
+
+Completed
+
+Implemented degree-to-radian and radian-to-degree conversion functions.
+
+Implemented the Haversine formula to calculate the great-circle distance between two GPS coordinates.
+
+Developed a bearing calculation function using spherical trigonometry.
+
+Normalized bearing values to a range of 0–360 degrees.
+
+Integrated distance and bearing calculations into the navigation structure.
+
+Tested calculations using manually entered GPS coordinates and cardinal directions.
+
+Technical Concepts
+
+Structure pointers and member access
+
+Mathematical functions from the C standard library (math.h)
+
+Spherical trigonometry
+
+Floating-point calculations
+
+Angle normalization
+
+Passing structures to functions by reference using pointers
+
+Results
+
+Successfully calculated the distance in meters and initial bearing in degrees between two geographical locations.
+
+Next Steps
+
+Implement simulated compass heading input.
+
+Calculate the relative direction of the navigation arrow.
+
+Integrate the remaining navigation functions.
